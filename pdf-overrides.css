@@ -1,0 +1,144 @@
+/* pdf-overrides.css */
+
+/* Keep your existing aesthetic rules if you want */
+@import "https://fonts.googleapis.com/css?family=Istok+Web|Oxygen|Source+Sans+Pro";
+
+/* --- PRINT STABILIZATION FOR QUARTO LAYOUT --- */
+@media print {
+
+  /* Remove sticky/fixed nav that can overlap and cause clipping */
+  header#quarto-header,
+  nav#quarto-sidebar,
+  #quarto-sidebar-glass,
+  .quarto-secondary-nav,
+  #quarto-search-results {
+    display: none !important;
+  }
+
+  /* Turn off Quarto's multi-column / margin layout for print.
+     This is the main fix for "images in right column misplaced". */
+  .page-columns,
+  .page-full,
+  main.content.page-columns,
+  #quarto-content,
+  #quarto-document-content {
+    display: block !important;
+  }
+
+  /* Force everything to normal flow width */
+  .column-margin,
+  .margin-sidebar,
+  .sidebar.margin-sidebar,
+  .column-container,
+  .no-row-height.column-margin.column-container {
+    float: none !important;
+    position: static !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0.5rem 0 0.75rem 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Some Quarto margin blocks rely on overflow tricks; disable clipping */
+  div.column,
+  div.columns,
+  .column-margin,
+  .column-container {
+    overflow: visible !important;
+  }
+
+  /* Make images behave like blocks in normal flow */
+  img,
+  svg,
+  figure,
+  .quarto-figure {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* --- PAGE BREAK CONTROL (fix text cut off / awkward splits) --- */
+
+  /* Avoid breaking inside key blocks */
+  figure, img, svg,
+  pre, code, blockquote,
+  table, thead, tbody, tr, td, th,
+  .quarto-figure, .cell-output-display,
+  .sourceCode, div.sourceCode {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Keep headings with following content */
+  h1, h2, h3, h4 {
+    break-after: avoid-page !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Avoid orphan/widow lines that look like “cut off” */
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* If something still clips due to transforms, kill transforms */
+  ,* {
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* --- Your original styling (fine to keep outside @media print too) --- */
+body {
+  font-family: "Source Sans Pro", Arial, Helvetica, sans-serif;
+  background-color: #fefefe;
+  margin-top: 0;
+}
+
+h1, h2, h3, h4 { color: #1881c2; }
+
+h1, h2 {
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid #1881c2;
+}
+
+.math { font-size: 0.8em; }
+
+code {
+  font-size: 0.8em !important;
+  background-color: #F7F7F7 !important;
+}
+
+div.sourceCode { background-color: #F7F7F7 !important; }
+
+blockquote {
+  width: 80%;
+  font-style: italic;
+  color: black !important;
+  border: none !important;
+  margin: auto !important;
+  padding: 0.5em !important;
+  margin-bottom: 1em !important;
+  background-color: #F7F7F7;
+}
+
+div.warning {
+  background-color: #F7F7F7 !important;
+  color: #8f5902 !important;
+  font-weight: bold !important;
+  font-style: italic !important;
+}
+
+@media print {
+  .quarto-figure img.figure-img,
+  .cell-output-display img,
+  figure img {
+    width: 25% !important;
+    height: auto !important;
+    max-width: none !important;
+  }
+
+  .quarto-figure figcaption,
+  figure figcaption {
+    width: 25% !important;
+  }
+}

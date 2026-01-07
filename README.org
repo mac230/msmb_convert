@@ -1,0 +1,67 @@
+
+* Convert 'Modern Statistics for Modern Biology' html to pdf
+** Background
+'Modern Statistics for Modern Biology' is an excellent resource for learning
+contemporary analytical methods for biomedical research.  Even better, the
+materials for the book are freely available on the authors' websites:
+
+https://www.huber.embl.de/msmb/
+
+https://web.stanford.edu/class/bios221/book/
+
+Curiously, however, the authors have not made a pdf of the book available, even
+though it exists (or at least part of it does):
+
+https://assets.cambridge.org/97811087/05295/frontmatter/9781108705295_frontmatter.pdf
+
+and there is demand for it:
+
+https://www.reddit.com/r/labrats/comments/1gtlpw3/book_request_modern_statistics_for_modern_biology/
+
+I used LLMs to generate and refine scripts to convert the book's html files into
+a pdf that approximates what's available on the book's website.  I'm providing
+them here in case they're helpful for others.
+
+** Requirements
+There are three files used to produce the final pdf output:
+
+    - [1] 'render_final.mjs': this produces pdf files from the corresponding html
+    - [2] 'pdf-overrides.css': this specifies the styling of the pdf
+    - [3] 'make_pdf.sh': this downloads the book files, runs the conversion, and
+           binds the resulting set of pdfs into a single document
+
+The following utilities are used in the process of making the pdf:
+
+    - [1] node.js (html -> pdf conversion)
+    - [2] puppeteer (html -> pdf conversion)
+    - [3] pdftk (combine multiple pdfs into a single document)
+    - [4] evince or other pdf reader (inspect pdf output)
+
+** Limitations
+The pdf conversion doesn't exactly match the html: 
+
+1. Figures are no longer in the right margin of the text and instead flow with
+   the text.  I've chosen what seem like sensible defaults for the collection,
+   but there are multiple instances where it's not ideal.  This can be tweaked
+   in the css.
+
+2. Interactive buttons (e.g., solution drop-downs) are lost.
+
+3. Although figure references work, references to papers and books do not.
+
+One could likely produce a better version of the pdf by iteratively having an
+llm (I used GPT-5.2) tweak 'render_final.mjs' and 'pdf-overrides.css' and
+sending it the results for inspection.  
+
+** Make the pdf 
+Follow the steps below to produce a pdf of Modern Statistics for Modern Biology:
+
+#+BEGIN_SRC bash
+git clone git@github.com:mac230/msmb_convert.git
+
+cd msmb_convert.git
+
+chmod 700 make_pdf.sh
+
+sh make_pdf.sh
+#+END_SRC 
