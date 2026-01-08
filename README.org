@@ -34,8 +34,9 @@ The following utilities are used in the process of making the pdf:
 
     - [1] node.js (html -> pdf conversion)
     - [2] puppeteer (html -> pdf conversion)
-    - [3] pdftk (combine multiple pdfs into a single document)
-    - [4] evince or other pdf reader (inspect pdf output)
+    - [3] playwright (html -> pdf conversion)
+    - [4] pdftk (combine multiple pdfs into a single document)
+    - [5] evince or other pdf reader (inspect pdf output)
 
 ** Limitations
 The pdf conversion doesn't exactly match the html: 
@@ -57,11 +58,22 @@ sending it the results for inspection.
 Follow the steps below to produce a pdf of Modern Statistics for Modern Biology:
 
 #+BEGIN_SRC bash
+## -----
+## clone repository and make script executable:
 git clone git@github.com:mac230/msmb_convert.git
-
-cd msmb_convert.git
-
+cd msmb_convert
 chmod 700 make_pdf.sh
 
+
+## -----
+## build the pdf:
 sh make_pdf.sh
+
+
+## -----
+## inspect pdf output:
+## e.g. on linux:
+evince ./book/msmb.pdf
+## e.g. on mac:
+open -a preview ./book/msmb.pdf
 #+END_SRC 

@@ -1,11 +1,9 @@
 ## setup:
-## install nodejs and puppeteer:
-## sudo dnf install nodejs 
-## npm install puppeteer
 
 ## create directory and download msmb html files:
 dir=/home/mahlon/msmb_convert/
 mkdir -p ${dir} ; cd ${dir}
+mv -v ${dir}/pdf-overrides.css ${dir}/book/
 wget https://www.huber.embl.de/msmb/msmb.tar.gz
 gunzip msmb.tar.gz
 tar -xf msmb.tar
@@ -13,12 +11,18 @@ tar -xf msmb.tar
 ## should contain chapter html files, like '00-chap.html':
 cd ${dir}/book ; ls -alh
 
+## install nodejs, puppeteer, and playwright:
+sudo dnf install nodejs 
+npm install puppeteer
+npm install playwright
+
+
 ## loop over html files to produce pdfs:
 for f in ??-chap.html; do
     out="${f%.html}.pdf"
     echo ${out}
     ## set directory appropriately below with absolute path:
-    node render_final.mjs file://${dir}/book/${f}
+    node ../render_final.mjs file://${dir}/book/${f}
     ## rename pdf output:
     mv -v pw_out.pdf ${out} 
 done
@@ -41,7 +45,5 @@ pdftk 00-chap.pdf \
       14-chap.pdf \
       15-chap.pdf \
       16-chap.pdf \
-      cat output msmb.pdf 
+      cat output msmb.pdf
 
-## inspect pdf output:
-evince msmb.pdf
